@@ -28,10 +28,13 @@ public class CategoryService
         return categoryRepository.findById(categoryId).orElse(null);
     }
 
-    public Category create(Category category)
+    public Category create(Category newCategory)
     {
-        // create a new category
-        return null;
+        // set the id to 0 so the database picks the next id so we never overwrite an existing category
+        newCategory.setCategoryId(0);
+
+        // save the new category and send it back with its new id
+        return categoryRepository.save(newCategory);
     }
 
     public Category update(int categoryId, Category category)

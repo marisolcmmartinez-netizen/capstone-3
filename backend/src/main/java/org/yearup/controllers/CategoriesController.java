@@ -3,6 +3,7 @@ package org.yearup.controllers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
@@ -65,12 +66,16 @@ public class CategoriesController
         return productService.listByCategoryId(categoryId);
     }
 
-    // add annotation to call this method for a POST action
-    // add annotation to ensure that only an ADMIN can call this function
-    public ResponseEntity<Category> addCategory(@RequestBody Category category)
+    // POST /categories - only an admin can add a new category
+    @PostMapping
+    @PreAuthorize("hasRole ('ADMIN')")
+    public ResponseEntity<Category> addCategory(@RequestBody Category newCategory)
     {
-        // insert the category and return it with status 201 Created
-        return null;
+        // ask the service to save the new category
+        Category savedCategory = categoryService.create(newCategory);
+
+        // send it back with 201 created
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedCategory);
     }
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
