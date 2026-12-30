@@ -37,10 +37,22 @@ public class CategoryService
         return categoryRepository.save(newCategory);
     }
 
-    public Category update(int categoryId, Category category)
+    public Category update(int categoryId, Category updatedCategory)
     {
-        // update category and return the updated category
-        return null;
+        // find the category that is already saved in the database
+        Category existingCategory = categoryRepository.findById(categoryId).orElse(null);
+
+        // no category has that id so there is nothing to update
+        if (existingCategory == null)
+        {
+            return null;
+        }
+        // copy the new name and description onto the saved category
+        existingCategory.setName(updatedCategory.getName());
+        existingCategory.setDescription(updatedCategory.getDescription());
+
+        // save the changes and send back the updated category
+        return categoryRepository.save(existingCategory);
     }
 
     public void delete(int categoryId)

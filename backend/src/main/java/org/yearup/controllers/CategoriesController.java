@@ -78,12 +78,22 @@ public class CategoriesController
         return ResponseEntity.status(HttpStatus.CREATED).body(savedCategory);
     }
 
-    // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
-    // add annotation to ensure that only an ADMIN can call this function
-    public Category updateCategory(@PathVariable int id, @RequestBody Category category)
+
+    // PUT /categories/{id} - only admin can edit a category
+    @PutMapping("{id}")
+    @PreAuthorize ("hasRole('ADMIN')")
+    public ResponseEntity<Category> updateCategory(@PathVariable int id, @RequestBody Category updatedCategory)
     {
-        // update the category by id and return the updated category (200 OK)
-        return null;
+        // ask the service to update the category with this id
+        Category savedCategory = categoryService.update(id,updatedCategory);
+
+        // the service sends back null when that id doesn't exist - 404 Not Found
+        if (savedCategory == null)
+        {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        // the update worked - send back 200 OK
+        return ResponseEntity.ok(savedCategory);
     }
 
 
