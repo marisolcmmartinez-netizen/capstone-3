@@ -97,11 +97,18 @@ public class CategoriesController
     }
 
 
-    // add annotation to call this method for a DELETE action - the url path must include the categoryId
-    // add annotation to ensure that only an ADMIN can call this function
+    // DELETE /categories/{id} - only admin can remove a category
+    @DeleteMapping("{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
-        // delete the category by id and return status 204 No Content
-        return null;
+        // no category has that id - send back 404 Not Found
+        if (categoryService.getById(id) == null)
+        {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        // delete it, then send back 204 no content
+        categoryService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
