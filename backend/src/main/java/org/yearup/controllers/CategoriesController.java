@@ -1,6 +1,7 @@
 package org.yearup.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Category;
@@ -41,11 +42,19 @@ public class CategoriesController
         return categoryService.getAllCategories();
     }
 
-    // add the appropriate annotation for a get action
-    public Category getById(@PathVariable int id)
+    // GET /categories/{id} - anyone can look up one category by its id
+    @GetMapping("{id}")
+    public ResponseEntity<Category> getById(@PathVariable int id)
     {
-        // get the category by id
-        return null;
+        // ask the service for the category with this id
+        Category foundCategory = categoryService.getById(id);
+        // nothing found with that id - send back 404 Not Found
+        if (foundCategory == null)
+        {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        // found it - send it back with 200 OK
+        return  ResponseEntity.ok(foundCategory);
     }
 
     // the url to return all products in category 1 would look like this

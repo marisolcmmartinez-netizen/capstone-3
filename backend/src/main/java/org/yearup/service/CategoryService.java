@@ -24,8 +24,8 @@ public class CategoryService
 
     public Category getById(int categoryId)
     {
-        // get category by id
-        return null;
+        // look up one category by its id  - if it doesn't exist send back null
+        return categoryRepository.findById(categoryId).orElse(null);
     }
 
     public Category create(Category category)
