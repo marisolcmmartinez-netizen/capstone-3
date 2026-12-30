@@ -57,13 +57,12 @@ public class CategoriesController
         return  ResponseEntity.ok(foundCategory);
     }
 
-    // the url to return all products in category 1 would look like this
-    // https://localhost:8080/categories/1/products
+    // GET /categories/{categoryId}/products - anyone can see every product in one category
     @GetMapping("{categoryId}/products")
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
-        // get a list of product by categoryId
-        return null;
+        // ask the product service for every product with this category id
+        return productService.listByCategoryId(categoryId);
     }
 
     // add annotation to call this method for a POST action
