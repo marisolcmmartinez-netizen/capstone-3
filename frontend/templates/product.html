@@ -1,18 +1,16 @@
 {{#products}}
+<!-- color-{{categoryId}} gives tops, bottoms and shoes their own color -->
 <div class="product">
-    <div>
-        <h4>{{name}}</h4>
-        <div class="photo">
-            <img src="./images/products/{{imageUrl}}" alt=""
-                 onclick="showImageDetailForm(`{{name}}`,'/images/products/{{imageUrl}}')"
-            >
-          <h4 class="price">${{price}}</h4>
-        </div>
-        <div>
-            <p>{{description}}</p>
-        </div>
-
+    <div class="photo color-{{categoryId}}">
+        <img src="./images/products/{{imageUrl}}" alt="{{name}}"
+             onclick="showImageDetailForm(`{{name}}`,'./images/products/{{imageUrl}}')"
+             onerror="this.onerror=null; this.src='./images/photo-coming-soon.svg'"
+        >
+        <span class="price">${{price}}</span>
     </div>
+    <h4>{{name}}</h4>
+    <p>{{description}}</p>
+    <p class="stock">{{stock}} left</p>
     <div class="add-button">
         <button class="btn btn-success" onclick="cartService.addToCart({{productId}})">Add to Cart</button>
     </div>

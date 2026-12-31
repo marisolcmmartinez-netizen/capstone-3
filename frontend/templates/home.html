@@ -1,5 +1,28 @@
+<!-- outfit spinner: one top, one bottom, one pair of shoes -->
+<div class="spinner" id="spinner">
+    <div class="spinner-words">
+        <h1>Nothing to wear?</h1>
+        <p id="spin-total">Spin for a whole outfit.</p>
+        <button class="spin-button" id="spin-button" onclick="spinOutfit()">Spin my fit</button>
+    </div>
+    <div class="outfit">
+        <div class="window color-1">
+        <img id="spin-photo-1" src="./images/products/champion-hoodie.jpg" alt="" onerror="this.src='./images/photo-coming-soon.svg'">
+        <span id="spin-name-1">Champion Powerblend Hoodie</span>
+    </div>
+    <div class="window color-2">
+        <img id="spin-photo-2" src="./images/products/maxi-skirt.jpg" alt="" onerror="this.src='./images/photo-coming-soon.svg'">
+        <span id="spin-name-2">Maxi Skirt</span>
+    </div>
+    <div class="window color-3">
+        <img id="spin-photo-3" src="./images/products/high-top-sneakers.jpg" alt="" onerror="this.src='./images/photo-coming-soon.svg'">
+        <span id="spin-name-3">High-Top Sneakers</span>
+    </div>
+    </div>
+</div>
+
 <div class="filter-box">
-    <h3>Filter</h3>
+    <h3>Shop it all</h3>
 
     <div class="form-floating mb-3">
         <select name="" id="category-select" class="form-select"
@@ -14,7 +37,7 @@
         <input type="range" class="form-range" id="min-price" min="0" max="900" value="0" onchange="setMinPrice(this)">
     </div>
     <div>
-        <label for="max-price" class="form-label">Minimum Price: $ <span id="max-price-display">900</span></label>
+        <label for="max-price" class="form-label">Maximum Price: $ <span id="max-price-display">900</span></label>
         <input type="range" class="form-range" id="max-price" min="0" max="900" value="900" onchange="setMaxPrice(this)">
     </div>
 

@@ -1,14 +1,14 @@
 
 {{#loggedin}}
 <div id="links">
-    <img src="/images/logo.svg" alt="clothingstore logo">
+    <span class="shop-name">Cherry Noir</span>
     <a href="#" onclick="loadHome()">Home</a>
     <a href="#" onclick="editProfile()">Profile</a>
     <a href="#" onclick="showCart()">View Cart</a>
 </div>
 
 <div>
-    Welcome&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#" onclick="userService.logout();return false;">logout</a>
+    Welcome&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#" onclick="userService.logout();return false;">Log out</a>
     <div class="cart" onclick="showCart()">
         <i class="fa-solid fa-cart-shopping"></i>
         <div id="cart-items">0</div>
@@ -17,11 +17,11 @@
 {{/loggedin}}
 {{#loggedout}}
 <div id="links">
-    <img src="/images/logo.svg" alt="clothingstore logo">
+    <span class="shop-name">Cherry Noir</span>
     <a href="#" onclick="loadHome()">Home</a>
 </div>
 
 <div>
-    <a href="#"  onclick="showLoginForm();return false;">login</a>
+    <a href="#"  onclick="showLoginForm();return false;">Log in</a>
 </div>
 {{/loggedout}}

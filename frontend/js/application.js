@@ -30,10 +30,12 @@ function showImageDetailForm(product, imageUrl)
 
 function loadHome()
 {
-    templateBuilder.build('home',{},'main')
-
-    productService.search();
-    categoryService.getAllCategories(loadCategories);
+    // wait until the home page is drawn, THEN load the products and categories
+    // before, they could arrive too early and the page would come up empty
+    templateBuilder.build('home', {}, 'main', () => {
+        productService.search();
+        categoryService.getAllCategories(loadCategories);
+    });
 }
 
 function editProfile()
