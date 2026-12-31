@@ -23,11 +23,11 @@ public class ProductService
                 ? productRepository.findByCategoryId(categoryId)
                 : productRepository.findAll();
 
+        // only filter by what the shopper asked for - featured is not one of the search options
         return products.stream()
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
                        .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-                       .filter(Product::isFeatured)
                        .toList();
     }
 
